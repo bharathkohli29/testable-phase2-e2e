@@ -202,6 +202,9 @@ export const branchSteps: Record<string, CaseHandler<RepoPage>> = {
     await check('"Confirm repository" is enabled', () => expect(pg.confirmRepo).toBeEnabled());
     ctx.focus(pg.confirmRepo.or(pg.reviewBranches).or(locatorOf(page, 'repo.text.configure-repository').last())); // if Review branches does not appear, the picture shows the Confirm card (not the top of the page)
     await ctx.step('The "Review branches" card appears after Confirm', () => pg.confirmAndWaitForReview()); // refused / timeout => blocks the rest
+    // the site must continue with the branch that was chosen (not silently with the default branch)
+    await check(`The "Review branches" card names the chosen branch "${branch}"`, () =>
+      expect(page.getByText(/Review\s+branches/i).last().locator('xpath=ancestor::*[.//button[normalize-space()="Continue"]][1]')).toContainText(branch, { timeout: 15_000 }));
     await snap('Review branches card after Confirm repository', pg.reviewBranches);
   },
 

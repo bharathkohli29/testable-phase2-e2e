@@ -380,3 +380,21 @@ export const supportSteps: Record<string, CaseHandler<RepoPage>> = {
     await snap('Embedded video', video);
   },
 };
+
+/**
+ * DEV-only aliases (dev-app.testable.cloud). The Support menu (Live Chat / Submit a Request / User Guide) is the same
+ * component as QA, so the existing structural checks apply unchanged. Added 17 Dec 2026
+ * (see input/testable-dev-input.xlsx, sheet "Support", SPT-DEV-001..025, and Dev Notes).
+ * SPT-DEV-012..025 (the User Guide's own pages and its QA-host wording defects) have no QA equivalent and are still
+ * dummy placeholders here - they were checked by hand (reading each page live) rather than automated in this pass.
+ */
+Object.assign(supportSteps, {
+  'SPT-DEV-001': supportSteps['SPT-001'],
+  'SPT-DEV-002': supportSteps['SPT-002'],
+  'SPT-DEV-003': supportSteps['SPT-003'],
+  'SPT-DEV-004': supportSteps['SPT-004'],
+  'SPT-DEV-005': supportSteps['SPT-005'],
+  'SPT-DEV-006': supportSteps['SPT-006'],
+  'SPT-DEV-010': supportSteps['SPT-012'],
+  'SPT-DEV-011': supportSteps['SPT-013'],
+});

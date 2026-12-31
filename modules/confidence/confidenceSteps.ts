@@ -903,3 +903,24 @@ export const reportSteps: Record<string, CaseHandler<RepoPage>> = {
     });
   }),
 };
+
+/**
+ * DEV-only aliases (dev-app.testable.cloud). The Confidence Engine page is the same app as QA, so the existing structural
+ * checks apply unchanged - these just point the DEV sheet's case ids at them. Added 17 Dec 2026 after the first real
+ * finished run on dev confirmed the page matches (see input/testable-dev-input.xlsx, sheet "Confidence", CE-DEV-001..011).
+ */
+Object.assign(confidenceSteps, {
+  'CE-DEV-001': confidenceSteps['CE-004'],
+  'CE-DEV-002': confidenceSteps['CE-004'],
+  'CE-DEV-003': confidenceSteps['CE-004'],
+  'CE-DEV-004': confidenceSteps['CE-004'],
+  'CE-DEV-005': confidenceSteps['CE-005'],
+  'CE-DEV-006': confidenceSteps['CE-006'],
+  'CE-DEV-007': confidenceSteps['CE-007'],
+  'CE-DEV-008': confidenceSteps['CE-008'],
+  'CE-DEV-009': confidenceSteps['CE-009'],
+  'CE-DEV-010': confidenceSteps['CE-010'],
+  'CE-DEV-011': confidenceSteps['CE-011'],
+  // CE-DEV-012 (cross-check against the User Guide's claims) is a one-off documentation comparison, not a repeatable
+  // structural check - left as a dummy placeholder (SKIPPED) on purpose.
+});

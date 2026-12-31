@@ -206,6 +206,17 @@ export class RepoPage {
     return locatorOf(this.page, 'repo.button.by-name-public-private-internal', name);
   }
 
+  /**
+   * After a click on a repository row: when that repository was ALREADY the selected one, nothing changes and the dialog stays open.
+   * Then "Done" closes it and the Configure card behind it is what the next step looks for.
+   */
+  private async closePickerIfStillOpen(): Promise<void> {
+    await this.page.waitForTimeout(1500);
+    if (!(await this.repoDialog.isVisible().catch(() => false))) return;
+    await locatorOf(this.repoDialog, 'repo.button.close-done').first().click({ timeout: 5_000 }).catch(() => undefined);
+    await this.page.waitForTimeout(600);
+  }
+
   /** View all -> search -> click the repository -> wait for the Configure card (the repository list is already loaded). */
   async chooseRepo(repo: string): Promise<void> {
     try {
@@ -214,6 +225,7 @@ export class RepoPage {
       const row = this.repoRow(repo).first();
       await expect(row).toBeVisible({ timeout: 15_000 });
       await row.click();
+      await this.closePickerIfStillOpen();
       await expect(this.confirmRepo).toBeVisible({ timeout: waitMs('CONFIGURE_WAIT_SEC', 120) });
     } catch (e) {
       throw new BlockingFailure('configure', `Could not open the configuration of "${repo}" (is REPO correct?) - ${(e as Error).message.split('\n')[0]}`);
@@ -229,6 +241,7 @@ export class RepoPage {
     try {
       await expect(row).toBeVisible({ timeout: 15_000 });
       await row.click();
+      await this.closePickerIfStillOpen();
       await expect(this.confirmRepo).toBeVisible({ timeout: waitMs('CONFIGURE_WAIT_SEC', 120) });
     } catch (e) {
       throw new BlockingFailure('configure', `Could not open the configuration of "${repo}" (is REPO correct?) - ${(e as Error).message.split('\n')[0]}`);
@@ -263,7 +276,8 @@ export class RepoPage {
     await this.branchSearch.fill(branch);
     const row = locatorOf(this.branchDialog, 'repo.text.by-repo', branch).first();
     await expect(row, `branch ${branch} is found by the search`).toBeVisible({ timeout: 15_000 });
-    await row.click();
+    // a row that is already the selected one must NOT be clicked again (a second click can switch it off, and the site then keeps the default branch)
+    if (!(await locatorOf(this.branchDialog, 'repo.text.by-branch-selected', branch).first().isVisible().catch(() => false))) await row.click();
     await expect(locatorOf(this.branchDialog, 'repo.text.by-branch-selected', branch).first()).toBeVisible();
     await this.branchDone.click();
     await expect(this.branchDialog).toBeHidden();

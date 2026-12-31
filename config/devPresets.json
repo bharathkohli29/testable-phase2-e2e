@@ -1,0 +1,6 @@
+{
+  "_comment": "Named --preset values for scripts/devSuite.ts. Each is a list of config/modules.dev.json module keys.",
+  "smoke": ["login", "assistant", "support"],
+  "lane-a": ["login", "assistant", "settings", "support", "dashboard", "account", "redirects"],
+  "full": ["login", "assistant", "settings", "support", "dashboard", "account", "redirects", "repoflow", "confidence", "graph", "object"]
+}

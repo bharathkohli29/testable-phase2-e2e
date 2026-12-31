@@ -38,6 +38,13 @@ const plainValue = (raw: string): string => {
   return v.replace(/\s+#.*$/, '');
 };
 
+/** ENCRYPT_ENV=N (or no / off / false / 0) in .env or in the environment switches the automatic encryption off. */
+export function encryptionOff(text?: string): boolean {
+  const off = /^(n|no|off|false|0)$/i;
+  if (off.test((process.env.ENCRYPT_ENV || '').trim())) return true;
+  return text !== undefined && off.test((parseDotEnv(text).ENCRYPT_ENV || '').trim());
+}
+
 /**
  * Replaces every plain credential value in the file by its protected text (see core/secrets.ts). Returns the NAMES that were protected.
  * Each value is decrypted again and compared before the file is written; on any difference or error the file is left as it is.
@@ -45,6 +52,7 @@ const plainValue = (raw: string): string => {
 export function protectDotEnv(file: string = DOTENV_FILE): string[] {
   if (!fs.existsSync(file)) return [];
   const text = fs.readFileSync(file, 'utf8');
+  if (encryptionOff(text)) return []; // ENCRYPT_ENV=N: the file keeps plain values (see npm run secrets:decrypt)
   const eol = text.includes('\r\n') ? '\r\n' : '\n';
   const lines = text.split(/\r?\n/);
   const todo: Array<{ i: number; name: string; value: string; head: string }> = [];
@@ -118,6 +126,8 @@ export const CREDENTIALS: Record<string, string[]> = {
   GOOGLE_EMAIL: [], GOOGLE_PASSWORD: [],
   MICROSOFT_EMAIL: [], MICROSOFT_PASSWORD: [],
   GITHUB_EMAIL: [], GITHUB_PASSWORD: [],
+  ONBOARD_EMAIL: [], ONBOARD_PASSWORD: [],
+  GRAPH_CLIENT_SECRET: [],
   SSO_EMAIL: [], SSO_PASSWORD: [],
   OKTA_EMAIL: [], OKTA_PASSWORD: [],
   AZUREAD_EMAIL: [], AZUREAD_PASSWORD: [],

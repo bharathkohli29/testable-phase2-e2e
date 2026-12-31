@@ -1,0 +1,11 @@
+{
+  "onboarding.text.check-email": { "regex": "we.ve sent a verification link to", "flags": "i" },
+  "onboarding.text.email-verified": { "regex": "email verified successfully", "flags": "i" },
+  "onboarding.text.billing-intro": { "regex": "activate testable for your organi[sz]ation and start running confidence checks", "flags": "i" },
+  "onboarding.text.know-before": { "regex": "know before you deploy", "flags": "i" },
+  "onboarding.text.which-scm": { "regex": "which scm provider should i connect", "flags": "i" },
+  "onboarding.text.read-only-hint": { "regex": "connect github to testable with read-only access", "flags": "i" },
+  "onboarding.text.read-only": { "regex": "never modify your repositories", "flags": "i" },
+  "onboarding.list.permissions": { "list": ["Read repositories", "Read pull requests", "Read branches", "Read commits", "Import source code (only when required)"] },
+  "onboarding.text.synced": { "regex": "Synced (\\d+) repositories from ([^.\\n]+)", "flags": "i" }
+}

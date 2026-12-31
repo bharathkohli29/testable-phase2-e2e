@@ -1,0 +1,55 @@
+{
+  "_comment": "First-time account flow (modules/onboarding): sign up -> verify e-mail -> sign in -> Billing -> Stripe -> connect GitHub. Taken from the live QA site (v1.0.25) and the recorded sample. Third-party pages (Stripe, GitHub) are listed too, so a change there is also one line here.",
+
+  "onboarding.heading.create-account": { "role": "heading", "name": "Create Account", "match": "contains" },
+  "onboarding.select.account-type": { "css": "#accountType", "pick": "all", "fallback": [ { "role": "combobox" } ] },
+  "onboarding.field.org-name": { "placeholder": "Organization name", "pick": "all", "fallback": [ { "css": "#organisationName" } ] },
+  "onboarding.field.full-name": { "placeholder": "Full name", "pick": "all", "fallback": [ { "css": "#fullName" } ] },
+  "onboarding.field.work-email": { "placeholder": "Work email", "pick": "all", "fallback": [ { "css": "#workEmail" } ] },
+  "onboarding.field.password": { "placeholder": "Password", "pick": "all", "fallback": [ { "css": "#password" } ] },
+  "onboarding.button.create-account": { "role": "button", "name": "Create Account", "match": "contains", "danger": "creates an account", "fallback": [ { "css": "button[type=submit]" } ] },
+
+  "onboarding.heading.check-email": { "text": "Check your email", "match": "contains" },
+  "onboarding.button.resend": { "role": "button", "name": "Resend verification email", "match": "contains", "danger": "sends a verification mail" },
+  "onboarding.link.back-to-sign-in": { "text": "Back to Sign in", "match": "contains" },
+
+  "onboarding.heading.email-verified": { "text": "Email Verified", "match": "contains" },
+  "onboarding.heading.verification-failed": { "text": "Verification Failed", "match": "contains" },
+  "onboarding.button.continue": { "role": "button", "name": "Continue" },
+
+  "onboarding.heading.activate": { "text": "Activate Testable", "match": "contains" },
+  "onboarding.text.billing-to": { "text": "Billing to", "match": "contains" },
+  "onboarding.text.plan-name": { "text": "{{0}}", "match": "exact", "note": "The plan name in the order summary (Basic, Basic Sequential)." },
+  "onboarding.button.subscribe": { "role": "button", "name": "Subscribe to {{0}}", "match": "contains", "danger": "opens the Stripe checkout" },
+  "onboarding.text.stripe-note": { "text": "Secure checkout powered by Stripe", "match": "contains" },
+  "onboarding.text.terms-note": { "text": "you agree to the Terms of Service", "match": "contains" },
+
+  "onboarding.text.know-before": { "text": "Know before you deploy", "match": "contains" },
+  "onboarding.button.connect-repository": { "role": "button", "name": "Connect repository", "match": "contains" },
+  "onboarding.card.safe-deploy": { "role": "button", "name": "Can I safely deploy this commit", "match": "contains" },
+  "onboarding.text.which-scm": { "text": "Which SCM provider should I connect", "match": "contains" },
+  "onboarding.card.github": { "role": "button", "name": "Connect repositories from github.com", "match": "contains", "fallback": [ { "text": "Connect repositories from github.com", "match": "contains" } ] },
+  "onboarding.text.not-connected": { "text": "Not Connected", "match": "contains" },
+  "onboarding.button.connect-github": { "role": "button", "name": "Connect GitHub", "match": "contains" },
+  "onboarding.dialog.connect-github": { "role": "dialog" },
+  "onboarding.button.continue-to-github": { "role": "button", "name": "Continue to GitHub", "match": "contains" },
+  "onboarding.text.github-connected": { "text": "GitHub connected", "match": "contains" },
+
+  "stripe.text.confirm-its-you": { "text": "confirm it.s you", "match": "regex" },
+  "stripe.text.test-code-hint": { "text": "enter {{0}} to continue", "match": "contains" },
+  "stripe.text.add-card": { "text": "Add a card", "match": "contains" },
+  "stripe.field.card-number": { "label": "Card number", "match": "contains", "fallback": [ { "placeholder": "Card number", "match": "contains" }, { "css": "#cardNumber" }, { "css": "input[name=cardnumber]" } ] },
+  "stripe.field.expiry": { "label": "Expiration", "match": "contains", "fallback": [ { "placeholder": "Expiration", "match": "contains" }, { "label": "Expiry", "match": "contains" }, { "placeholder": "MM / YY", "match": "contains" }, { "label": "Expiration date", "match": "contains" }, { "css": "#cardExpiry" } ] },
+  "stripe.field.cvc": { "label": "CVC", "match": "contains", "fallback": [ { "placeholder": "Security code", "match": "contains" }, { "label": "Security code", "match": "contains" }, { "placeholder": "CVC", "match": "contains" }, { "label": "Security code", "match": "contains" }, { "css": "#cardCvc" } ] },
+  "stripe.field.name": { "label": "Name on card", "match": "contains", "fallback": [ { "placeholder": "First and last name", "match": "contains" }, { "placeholder": "Full name", "match": "contains" }, { "label": "Full name", "match": "contains" }, { "label": "Cardholder name", "match": "contains" }, { "css": "#billingName" } ] },
+  "stripe.button.continue": { "role": "button", "name": "Continue" },
+  "stripe.button.subscribe": { "role": "button", "name": "Subscribe", "match": "exact", "danger": "starts the subscription (test mode)", "fallback": [ { "css": "[data-testid=hosted-payment-submit-button]" } ] },
+  "stripe.link.pay-without-link": { "text": "Pay without Link", "match": "contains" },
+
+  "github.field.otp": { "css": "#otp", "fallback": [ { "css": "input[name=otp]" }, { "css": "input[autocomplete=one-time-code]" } ] },
+  "github.field.login": { "css": "#login_field" },
+  "github.field.password": { "css": "#password" },
+  "github.button.sign-in": { "css": "input[name=commit]", "fallback": [ { "role": "button", "name": "Sign in" } ] },
+  "github.text.second-step": { "text": "two-factor|verification code|device verification|verify your identity", "match": "regex" },
+  "github.button.authorize": { "css": "button[name=authorize]", "fallback": [ { "role": "button", "name": "Authorize", "match": "contains" }, { "role": "button", "name": "Install", "match": "contains" } ] }
+}

@@ -520,3 +520,53 @@ export const graphSteps: Record<string, CaseHandler<RepoPage>> = {
     note(`The QA sheet (step 43.1) expects "All Epics" and "All Stories" filters on this page: "All Epics" ${epics ? 'is shown' : 'is NOT on the page'}, "All Stories" ${stories ? 'is shown' : 'is NOT on the page'}.`);
   },
 };
+
+/**
+ * DEV-only aliases and additions (dev-app.testable.cloud). Added 17 Dec 2026 after reading the Confidence Graph page of the
+ * first real finished run on dev (see input/testable-dev-input.xlsx, sheet "Graph", GR-DEV-001..007, and Dev Notes).
+ * GR-DEV-004/005/006 point at GR-010/GR-013, which already catch exactly the defects found live on dev: GR-010 checks
+ * "Duration is shown (not '-')" (GR-DEV-006) and compares the table's Score cell with the run API (which is also what
+ * GR-DEV-005's cross-page score mismatch needs); GR-013 cross-checks the runs-list API against the run API for the same
+ * run (GR-DEV-005). GR-DEV-003 and GR-DEV-007 are dev-specific wording/pager checks with no QA equivalent, so they are new.
+ */
+import { CaseHandler as _CaseHandler2 } from '../../core/runner/registerCases';
+import { RepoPage as _RepoPage2 } from '../repo/shared/RepoPage';
+
+const graphDevSteps: Record<string, _CaseHandler2<_RepoPage2>> = {
+  'GR-DEV-003': async ({ page, check, note }) => {
+    const warning = page.getByText(/pipeline run failed/i).first();
+    const shown = await warning.isVisible({ timeout: 10_000 }).catch(() => false);
+    note(shown
+      ? 'DEFECT still present: the Whitebox Confidence card shows "Pipeline run failed ..." for a run that completed normally elsewhere (see Dev Notes, 17 Dec 2026).'
+      : 'The "Pipeline run failed" warning is not shown - the defect noted 17 Dec 2026 appears to be fixed, or this run genuinely failed (check the Confidence Engine page for this run before treating this as fixed).');
+    await check('No "Pipeline run failed" warning is shown for a run whose Confidence Engine page shows a normal completed result', () => expect(warning).toHaveCount(0));
+  },
+  'GR-DEV-007': async ({ page, check, note }) => {
+    const footers = page.getByText(/Page \d+ of (\d+)/i);
+    const count = await footers.count();
+    let allConsistent = true;
+    const notes: string[] = [];
+    for (let i = 0; i < count; i++) {
+      const text = (await footers.nth(i).innerText().catch(() => '')) || '';
+      const m = /Page \d+ of (\d+)/i.exec(text);
+      const totalPages = Number(m?.[1] ?? NaN);
+      notes.push(`"${text.trim()}"`);
+      if (totalPages === 1) {
+        // when the footer says there is only 1 page, Next should be disabled nearby - a loose structural signal only
+        const next = page.getByRole('button', { name: /^next$/i }).nth(i);
+        const disabled = await next.isDisabled().catch(() => true);
+        if (!disabled) allConsistent = false;
+      }
+    }
+    note(`Pager footers read: ${notes.join(' | ') || '(none found)'}.`);
+    await check('When a pager footer says "Page 1 of 1", its Next button is disabled (not offering more pages than exist)', () => expect(allConsistent).toBe(true));
+  },
+};
+
+Object.assign(graphSteps, graphDevSteps, {
+  'GR-DEV-001': graphSteps['GR-006'],
+  'GR-DEV-002': graphSteps['GR-008'],
+  'GR-DEV-004': graphSteps['GR-010'],
+  'GR-DEV-005': graphSteps['GR-013'],
+  'GR-DEV-006': graphSteps['GR-010'],
+});

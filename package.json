@@ -13,12 +13,20 @@
     "test:branches": "ts-node scripts/runBranches.ts",
     "test:keywords": "playwright test modules/keywords",
     "secrets:encrypt": "ts-node scripts/secrets.ts encrypt",
+    "secrets:decrypt": "ts-node scripts/secrets.ts decrypt",
     "secrets:watch": "ts-node scripts/secrets.ts watch",
     "secrets:check": "ts-node scripts/secrets.ts check",
     "objects:update": "ts-node scripts/updateObjects.ts",
     "locators:check": "ts-node scripts/checkLocators.ts",
     "report:playwright": "playwright show-report",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:onboarding": "ts-node scripts/runOnboarding.ts",
+    "test:first-time": "ts-node scripts/runFirstTime.ts",
+    "selftest:onboarding": "ts-node scripts/selfTestOnboarding.ts",
+    "check:env": "ts-node scripts/checkOnboardEnv.ts",
+    "check:onboarding-locators": "ts-node scripts/checkOnboardingLocators.ts",
+    "mail:check": "ts-node scripts/checkMail.ts",
+    "suite:dev": "ts-node scripts/devSuite.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

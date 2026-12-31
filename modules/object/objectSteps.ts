@@ -441,3 +441,19 @@ export const objectSteps: Record<string, CaseHandler<RepoPage>> = {
     await check('The scores are still there after coming back', () => anyShown(locatorOf(page, 'object.text.confidence-score'), 20_000));
   },
 };
+
+/**
+ * DEV-only aliases (dev-app.testable.cloud). The Confidence Object page is the same app as QA, so the existing structural
+ * checks apply unchanged. Added 17 Dec 2026 after reading the real workspace (26 projects) on dev
+ * (see input/testable-dev-input.xlsx, sheet "Object", OBJ-DEV-001..008).
+ */
+Object.assign(objectSteps, {
+  'OBJ-DEV-001': objectSteps['OBJ-004'],
+  'OBJ-DEV-002': objectSteps['OBJ-005'],
+  'OBJ-DEV-003': objectSteps['OBJ-006'],
+  'OBJ-DEV-004': objectSteps['OBJ-007'],
+  'OBJ-DEV-005': objectSteps['OBJ-008'],
+  'OBJ-DEV-006': objectSteps['OBJ-010'],
+  'OBJ-DEV-007': objectSteps['OBJ-002'],
+  'OBJ-DEV-008': objectSteps['OBJ-013'],
+});

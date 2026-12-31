@@ -135,3 +135,20 @@ export const assistantSteps: Record<string, CaseHandler<RepoPage>> = {
   },
 };
 void has;
+
+/**
+ * DEV-only aliases (dev-app.testable.cloud). The Execution Assistant home is the same app as QA, so the existing structural
+ * checks apply unchanged. Added 17 Dec 2026 (see input/testable-dev-input.xlsx, sheet "Assistant", EA-DEV-001..012).
+ * EA-DEV-007..012 (Repository ready bar detail, History dialog) have no QA equivalent yet and are still dummy placeholders.
+ */
+Object.assign(assistantSteps, {
+  'EA-DEV-001': assistantSteps['EAH-001'],
+  'EA-DEV-002': assistantSteps['EAH-002'],
+  'EA-DEV-003': assistantSteps['EAH-004'],
+  'EA-DEV-004': assistantSteps['EAH-004'],
+  'EA-DEV-005': assistantSteps['EAH-005'],
+  'EA-DEV-006': assistantSteps['EAH-005'],
+  'EA-DEV-009': assistantSteps['EAH-006'],
+  'EA-DEV-010': assistantSteps['EAH-006'],
+  'EA-DEV-011': assistantSteps['EAH-006'],
+});

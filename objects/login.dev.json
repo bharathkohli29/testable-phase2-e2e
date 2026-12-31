@@ -1,0 +1,8 @@
+{
+  "_comment": "DEV only (dev-app.testable.cloud) additions to the login page, not present on QA. Verified live 17 Dec 2026 (see Dev Notes, 'Verified on dev').",
+
+  "login.dev.heading.know-whats-ready-to-ship": { "text": "know what's ready to ship", "match": "contains", "pick": "all" },
+  "login.dev.link.docs-and-support": { "role": "link", "name": "docs and support", "match": "contains", "pick": "all" },
+  "login.dev.text.version": { "text": "v1.", "match": "contains", "pick": "all" },
+  "login.dev.button.support": { "role": "button", "name": "support", "match": "contains", "pick": "all" }
+}

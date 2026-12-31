@@ -1,0 +1,64 @@
+{
+  "_help": "FIRST-TIME ACCOUNT FLOW (npm run test:onboarding). Everything that can change lives here, not in the code. 'steps' = the order the steps run (set enabled=false to skip one, e.g. when the account already exists). Texts and buttons are in /objects/onboarding.json and /expected/onboarding.json. Secrets are NOT here: ONBOARD_EMAIL / ONBOARD_PASSWORD, GRAPH_TENANT_ID / GRAPH_CLIENT_ID / GRAPH_CLIENT_SECRET / GRAPH_MAILBOX and GITHUB_EMAIL / GITHUB_PASSWORD go into .env (they are encrypted on the next start).",
+
+  "siteUrl": "https://dev-app.testable.cloud",
+  "_siteUrl": "Leave empty to use BASE_URL of the Input sheet / .env. Fill it (for example https://qa-app.testable.cloud) only when the sign-up page is on another host than the rest of the tests.",
+
+  "paths": { "register": "/auth/Register", "login": "/auth/login", "billing": "/billing", "assistant": "/execution-assistant" },
+
+  "account": {
+    "type": "organisation",
+    "organizationName": "Testable QA {{stamp}}",
+    "fullName": "QA Onboarding"
+  },
+  "_account": "type = organisation | individual. {{stamp}} in a text becomes the date and time of the run (yyyymmdd-hhmm), so every run uses a new organisation name.",
+
+  "emails": ["automationqa@Testable.Cloud"],
+  "_emails": "Sign-up addresses, used in this order, each ONCE (the used ones are remembered in .state/onboarding.json). ONBOARD_EMAIL in .env wins over this list. Plus-addresses are not accepted by the company mail, so list real mailboxes or aliases.",
+
+  "plan": "Basic",
+
+  "mail": {
+    "from": "no-reply@testable.cloud",
+    "subject": "Verify your Testable account",
+    "linkText": "Verify Email",
+    "matchRecipient": true,
+    "waitSec": 180,
+    "allowedHosts": ["qa-app.testable.cloud", "qa-frontend.testable.cc", "qa-app.testable.cloud"]
+  },
+  "_mail": "How the verification mail is found (Microsoft Graph, when GRAPH_* are set; otherwise the script stops and asks a person to click the link). The link is opened ONLY when its host is the site's host or one of allowedHosts.",
+
+  "stripe": {
+    "card": "4242424242424242",
+    "expiry": "12/34",
+    "cvc": "123",
+    "linkCode": "000000"
+  },
+  "_stripe": "Stripe TEST values. The script refuses to type a card on a checkout that is not a Stripe sandbox (address must contain cs_test_), and only accepts card numbers from Stripe's published test list.",
+
+  "github": {
+    "autoAuthorize": true,
+    "waitPersonMin": 10,
+    "codeMail": { "enabled": true, "from": "noreply@github.com", "subject": "verify your device", "waitSec": 90, "mailbox": "" }
+  },
+  "_github": "autoAuthorize: press GitHub's Authorize button when GitHub shows it for Testable. Sign-in with GITHUB_EMAIL / GITHUB_PASSWORD is tried when both are in .env; two-factor, device checks and anything unknown are left to a person (the browser must be visible: HEADLESS = N).",
+
+  "waitSec": {
+    "register": 30,
+    "billing": 60,
+    "stripe": 150,
+    "afterPayment": 120,
+    "repoSync": 240
+  },
+  "totalMin": 45,
+
+  "steps": [
+    { "key": "signup",  "enabled": true },
+    { "key": "verify",  "enabled": true },
+    { "key": "login",   "enabled": true },
+    { "key": "billing", "enabled": true },
+    { "key": "stripe",  "enabled": true },
+    { "key": "scm",     "enabled": true },
+    { "key": "github",  "enabled": true }
+  ]
+}

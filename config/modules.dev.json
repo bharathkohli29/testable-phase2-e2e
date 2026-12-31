@@ -1,0 +1,24 @@
+{
+  "_comment": "DEV suite (https://dev-app.testable.cloud). Mirrors the 'Suite Map' sheet of input/testable-dev-input.xlsx. Unlike config/modules.json (QA, one serial journey), every module here also has a 'lane': A modules run immediately and in parallel with everything else; B builds the Run plan and presses Execute, then hands off to a background poller without waiting; C modules stay queued until the poller reports the run DONE. See core/runner/devOrchestrator.ts.",
+  "modules": [
+    { "key": "login", "lane": "A", "enabled": true, "title": "1 . Login (incl. sign out)", "timeoutSec": 120, "sheet": "Login", "tag": "login" },
+    { "key": "assistant", "lane": "A", "enabled": true, "title": "2 . Assistant home", "timeoutSec": 90, "sheet": "Assistant", "tag": "assistant" },
+    { "key": "settings", "lane": "A", "enabled": true, "title": "3 . Settings", "timeoutSec": 90, "sheet": "Settings", "tag": "settings" },
+    { "key": "support", "lane": "A", "enabled": true, "title": "4 . Support", "timeoutSec": 120, "sheet": "Support", "tag": "support" },
+    { "key": "dashboard", "lane": "A", "enabled": true, "title": "5 . Dashboard", "timeoutSec": 60, "sheet": "Dashboard", "tag": "dashboard" },
+    { "key": "account", "lane": "A", "enabled": true, "title": "6 . Account", "timeoutSec": 90, "sheet": "Account", "tag": "account" },
+    { "key": "redirects", "lane": "A", "enabled": true, "title": "7 . Redirects", "timeoutSec": 60, "sheet": "Redirects", "tag": "redirects" },
+    { "key": "datacenter", "lane": "A", "enabled": false, "title": "8 . Data Center (parked)", "timeoutSec": 60, "sheet": "Data Center", "tag": "datacenter" },
+    { "key": "repoflow", "lane": "B", "enabled": true, "title": "9 . Repo Flow -> Run plan -> Execute", "timeoutSec": 180, "sheet": "Repo Flow", "tag": "repoflow",
+      "needsSignupGuard": true, "needsRunGuard": true },
+    { "key": "confidence", "lane": "C", "enabled": true, "title": "10 . Confidence Engine (after the run finishes)", "timeoutSec": 120, "sheet": "Confidence", "tag": "confidence" },
+    { "key": "graph", "lane": "C", "enabled": true, "title": "11 . Confidence Graph (after the run finishes)", "timeoutSec": 90, "sheet": "Graph", "tag": "graph" },
+    { "key": "object", "lane": "C", "enabled": true, "title": "12 . Confidence Object (after the run finishes)", "timeoutSec": 90, "sheet": "Object", "tag": "object" },
+    { "key": "coverage", "lane": "A", "enabled": false, "title": "13 . Coverage (not yet reviewed on dev)", "timeoutSec": 60, "sheet": "Coverage", "tag": "coverage" },
+    { "key": "plan", "lane": "A", "enabled": false, "title": "14 . Plan (not yet reviewed on dev)", "timeoutSec": 60, "sheet": "Plan", "tag": "plan" },
+    { "key": "context", "lane": "A", "enabled": false, "title": "15 . Context (not yet reviewed on dev)", "timeoutSec": 60, "sheet": "Context", "tag": "context" },
+    { "key": "commit", "lane": "C", "enabled": false, "title": "16 . Latest commit (not yet reviewed on dev)", "timeoutSec": 60, "sheet": "Commit", "tag": "commit" },
+    { "key": "signup", "lane": "A", "enabled": false, "title": "17 . Sign up (NO account is ever created)", "timeoutSec": 60, "sheet": "Signup", "tag": "signup" },
+    { "key": "signout", "lane": "A", "enabled": false, "title": "18 . Sign out (folded into the Login module above)", "timeoutSec": 60, "sheet": "Login", "tag": "signout" }
+  ]
+}

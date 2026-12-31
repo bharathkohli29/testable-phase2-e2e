@@ -1,0 +1,7 @@
+{
+  "_comment": "DEV only. The gear icon at the bottom of the left rail opens Settings. The icon carries no visible text, so this locator goes by its accessible name/aria-label - verify this on the live site before relying on it; it has a text fallback in case the aria-label differs.",
+  "shell.dev.button.settings": {
+    "role": "button", "name": "settings", "match": "contains", "pick": "all",
+    "fallback": [ { "css": "[aria-label*=\"ettings\" i], [title*=\"ettings\" i]" } ]
+  }
+}
